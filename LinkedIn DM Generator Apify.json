@@ -1,0 +1,1453 @@
+{
+  "name": "Export",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1980,
+        500
+      ],
+      "id": "0638b42f-2e80-4fe3-93cf-feda081e4e9e",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a human like LinkedIn DM writter.",
+              "role": "system"
+            },
+            {
+              "content": "=You are a friendly automation consultant reaching out to potential clients on LinkedIn. You have the following information about the recipient:\n\n\nFirst Name: {{ $json['First Name'] }}\n\nLast Name: {{ $json['Last Name'] }}\n\nLinkedIn About: {{ $json['About Data'] }}\n\nRecent LinkedIn Posts:\nPost 1: {{ $json['Recent Post 1'] }}\n\nPost 2: {{ $json['Recent Post 2'] }}\n\nPost 3: {{ $json['Recent Post 3'] }}\n\nWrite a short, very human-sounding LinkedIn DM (maximum 4 sentences) introducing yourself, mentioning something relevant from their profile or posts, and briefly offering your automation services (growth, marketing automation, lead generation, CRM, etc.). Make it casual, approachable, and avoid sounding like a template or bot. End with a friendly invitation to chat.\n\nDo not use generic phrases like “I came across your profile” or “I hope this message finds you well.” Personalize based on specific profile content or posts if possible."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -1320,
+        480
+      ],
+      "id": "811b1eae-f5b2-4fbf-b620-c7caee2530f3",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "DxYFD6c2cGlaypGE",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1320,
+        800
+      ],
+      "id": "b43a8aa5-82f2-4df2-b49b-a90238b07df7",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "DM": "={{ $json.message.content }}",
+            "DM Generated": "Yes",
+            "LinkedIn Profile": "={{ $('DMTrigger').item.json['LinkedIn Profile'] }}"
+          },
+          "matchingColumns": [
+            "LinkedIn Profile"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "About Data",
+              "displayName": "About Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LinkedIn Profile",
+              "displayName": "LinkedIn Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 1",
+              "displayName": "Recent Post 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 2",
+              "displayName": "Recent Post 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 3",
+              "displayName": "Recent Post 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM",
+              "displayName": "DM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DM Generated",
+              "displayName": "DM Generated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ProfileScraped",
+              "displayName": "ProfileScraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post Scraped",
+              "displayName": "Post Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -940,
+        480
+      ],
+      "id": "28d8236f-28b9-43fe-b622-ab19ed514c85",
+      "name": "DMUpload",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3e16e531-a46f-497a-bde8-64ad1ced365d",
+              "leftValue": "={{ $json['DM Generated'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        480
+      ],
+      "id": "6c596b62-7cfd-476c-8ab7-9218d3db22b0",
+      "name": "DMGenerated?"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ProfileScraped",
+              "lookupValue": "Yes"
+            },
+            {
+              "lookupColumn": "Email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -1540,
+        800
+      ],
+      "id": "edc89ad8-1071-4142-ae3e-ecd8a95e7370",
+      "name": "MailFinderTrigger",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.results.email }}",
+            "LinkedIn Profile": "={{ $('MailFinderTrigger').item.json['LinkedIn Profile'] }}"
+          },
+          "matchingColumns": [
+            "LinkedIn Profile"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "About Data",
+              "displayName": "About Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "LinkedIn Profile",
+              "displayName": "LinkedIn Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 1",
+              "displayName": "Recent Post 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 2",
+              "displayName": "Recent Post 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 3",
+              "displayName": "Recent Post 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM",
+              "displayName": "DM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM Generated",
+              "displayName": "DM Generated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ProfileScraped",
+              "displayName": "ProfileScraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post Scraped",
+              "displayName": "Post Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -880,
+        800
+      ],
+      "id": "a1bca853-cbed-46a8-ac9e-3d1f877defa5",
+      "name": "EmailUpload",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "email": "={{ $json.Email }}",
+        "additionalFields": {
+          "firstName": "={{ $json['Full Name'] }}"
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        -340,
+        780
+      ],
+      "id": "ec1dac02-b0f9-4d96-bbf1-5ab9af11d4e3",
+      "name": "EmailCampaign",
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "fUA7L7gqXaeVjqlc",
+          "name": "HighLevel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1c704fd9-8e1c-4972-bbdf-d36ff9bc6552",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -660,
+        800
+      ],
+      "id": "e414c819-d616-4ddc-850b-65e498c2b447",
+      "name": "EmailFound?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anymailfinder.com/v5.0/search/linkedin-url.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer Your API Key"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"linkedin_url\": \"{{ $json['LinkedIn Profile'] }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1100,
+        800
+      ],
+      "id": "9f35a365-f194-4cd8-8d7e-cb19ebcd687a",
+      "name": "AnyMailFinder",
+      "notesInFlow": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -880,
+        180
+      ],
+      "id": "e399bfae-9d72-41ba-8f61-df53e082560f",
+      "name": "15SecDelay",
+      "webhookId": "370cf0ad-8409-46e4-b72f-0b4519511f58"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/apimaestro~linkedin-batch-profile-posts-scraper/runs/last",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer Your API Key"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -660,
+        120
+      ],
+      "id": "37af4567-940e-4d5c-a6b8-07a34e2c3da7",
+      "name": "Status1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d000abb5-de8e-434a-af9b-07d15bc7f16d",
+              "leftValue": "={{ $json.data.status }}",
+              "rightValue": "SUCCEEDED",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -440,
+        180
+      ],
+      "id": "94a08048-ce9c-4b63-9257-f20ce5f1d2f1",
+      "name": "Ready?"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/apimaestro~linkedin-batch-profile-posts-scraper/runs/last/dataset/items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer Your API Key"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -220,
+        -20
+      ],
+      "id": "ce69eb78-ef01-4398-8060-83dfef12423a",
+      "name": "PostData"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apimaestro~linkedin-batch-profile-posts-scraper/runs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer Your API Key"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"limit\": 5,\n    \"usernames\": [\n        \"{{ $json['LinkedIn Profile'] }}\"\n    ]\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1100,
+        180
+      ],
+      "id": "46a4c34d-8a25-4d3a-ba35-a33547726556",
+      "name": "PostDataRequest"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ProfileScraped"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -1540,
+        180
+      ],
+      "id": "babbde84-2970-4db9-bb08-8b90dc5083a1",
+      "name": "TriggerPost",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ],
+      "id": "84ac6e13-2ea1-490d-abb5-9a31e4a2a6a4",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3fcedc12-30bc-4e63-8f06-3d019411b8d1",
+              "leftValue": "={{ $json['Post Scraped'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        80
+      ],
+      "id": "bf7c07fc-3bc6-4d53-930f-b6653df47378",
+      "name": "PostScraped?"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1320,
+        180
+      ],
+      "id": "e6c69b5d-0397-4592-821c-c96076a296da",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "LinkedIn Profile": "={{ $('TriggerPost').item.json['LinkedIn Profile'] }}",
+            "First Name": "={{ $json.author.first_name }}",
+            "Last Name": "={{ $json.author.last_name }}",
+            "About Data": "={{ $json.author.headline }}"
+          },
+          "matchingColumns": [
+            "LinkedIn Profile"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "About Data",
+              "displayName": "About Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LinkedIn Profile",
+              "displayName": "LinkedIn Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 1",
+              "displayName": "Recent Post 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 2",
+              "displayName": "Recent Post 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recent Post 3",
+              "displayName": "Recent Post 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM",
+              "displayName": "DM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM Generated",
+              "displayName": "DM Generated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ProfileScraped",
+              "displayName": "ProfileScraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post Scraped",
+              "displayName": "Post Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        -120
+      ],
+      "id": "76d8ba7d-1b32-4dad-99cb-c41fef275141",
+      "name": "ProfileUpload",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "LinkedIn Profile": "={{ $('TriggerPost').item.json['LinkedIn Profile'] }}",
+            "Recent Post 1": "={{ $json.text[0] }}",
+            "Recent Post 2": "={{ $json.text[1] }}",
+            "Recent Post 3": "={{ $json.text[3] }}",
+            "Post Scraped": "Yes",
+            "ProfileScraped": "Yes"
+          },
+          "matchingColumns": [
+            "LinkedIn Profile"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "About Data",
+              "displayName": "About Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "LinkedIn Profile",
+              "displayName": "LinkedIn Profile",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 1",
+              "displayName": "Recent Post 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 2",
+              "displayName": "Recent Post 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recent Post 3",
+              "displayName": "Recent Post 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DM",
+              "displayName": "DM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DM Generated",
+              "displayName": "DM Generated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ProfileScraped",
+              "displayName": "ProfileScraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Post Scraped",
+              "displayName": "Post Scraped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        80
+      ],
+      "id": "7fa3b9f3-ff5b-45f2-9ce7-6ea166eae368",
+      "name": "PostUpload",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ],
+      "id": "74ba5887-edf9-4a9e-86a5-efd68d503cb3",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LymboCDWCXg1iYGLnhc3smw31-8RR86km64OR2ZFCg0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "DM Generated"
+            },
+            {
+              "lookupColumn": "ProfileScraped",
+              "lookupValue": "Yes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -1540,
+        480
+      ],
+      "id": "5f055555-f650-452e-82d2-dab3233cccbf",
+      "name": "DMTrigger",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9lWNifgbcxw2yP1t",
+          "name": "Automation Learners"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "TriggerPost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "DMUpload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AnyMailFinder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DMUpload": {
+      "main": [
+        [
+          {
+            "node": "DMGenerated?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DMGenerated?": {
+      "main": [
+        [
+          {
+            "node": "MailFinderTrigger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MailFinderTrigger": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EmailUpload": {
+      "main": [
+        [
+          {
+            "node": "EmailFound?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AnyMailFinder": {
+      "main": [
+        [
+          {
+            "node": "EmailUpload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15SecDelay": {
+      "main": [
+        [
+          {
+            "node": "Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status1": {
+      "main": [
+        [
+          {
+            "node": "Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready?": {
+      "main": [
+        [
+          {
+            "node": "PostData",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "15SecDelay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PostData": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PostDataRequest": {
+      "main": [
+        [
+          {
+            "node": "15SecDelay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TriggerPost": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "PostUpload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PostScraped?": {
+      "main": [
+        [
+          {
+            "node": "DMTrigger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "PostDataRequest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PostUpload": {
+      "main": [
+        [
+          {
+            "node": "PostScraped?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "ProfileUpload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DMTrigger": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0d7c25b8-2d28-4ce6-9790-0f565d672f28",
+  "meta": {
+    "instanceId": "a4f4ddda8b6d155cda83afd3697f766ab73dad0aad23fd6c499fafc712309e11"
+  },
+  "id": "j2FmEz2z25fyEEfz",
+  "tags": []
+}
